@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- --- App Header & View Navigation --- -->
+        <header class="app-header">
+            <h1>Student Planner</h1>
+            <nav class="view-controls">
+                <button id="view-checklist-btn" class="active" data-view="checklist">Checklist</button>
+                <button id="view-calendar-btn" data-view="calendar">Calendar</button>
+                <button id="view-two-week-btn" data-view="two-week">2-Week</button>
+                <button id="view-todo-btn" data-view="todo">To-Do</button> <!-- NEW -->
+            </nav>
+        </header>
+
+        <main>
+            <!-- --- 1. Checklist View --- -->
+            <section id="checklist-view" class="view active">
+                <div class="sort-controls">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select">
+                        <option value="dueDate">Due Date (Chronological)</option>
+                        <option value="subject">Subject</option>
+                    </select>
+                </div>
+                
+                <div id="assignment-list-container">
+                    <!-- JS will populate this -->
+                </div>
+            </section>
+
+            <!-- --- 2. Monthly Calendar View --- -->
+            <section id="calendar-view" class="view">
+                <div class="calendar-header">
+                    <button id="prev-month-btn">&larr;</button>
+                    <h2 id="month-year"></h2>
+                    <button id="next-month-btn">&rarr;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid-headers">
+                    <div class="calendar-day-header">Sun</div>
+                    <div class="calendar-day-header">Mon</div>
+                    <div class="calendar-day-header">Tue</div>
+                    <div class="calendar-day-header">Wed</div>
+                    <div class="calendar-day-header">Thu</div>
+                    <div class="calendar-day-header">Fri</div>
+                    <div class="calendar-day-header">Sat</div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid-days">
+                    <!-- JS will populate this -->
+                </div>
+                
+                <!-- REMOVED: Old calendar assignments list -->
+            </section>
+
+            <!-- --- 3. Two-Week View --- -->
+            <section id="two-week-view" class="view">
+                <div class="two-week-grid" id="two-week-grid">
+                    <!-- JS will populate this -->
+                </div>
+            </section>
+
+            <!-- --- 4. To-Do View (NEW) --- -->
+            <section id="todo-view" class="view">
+                <form id="todo-form">
+                    <input type="text" id="todo-input" placeholder="Add a new to-do item..." autocomplete="off">
+                    <button type="submit" aria-label="Add to-do item">+</button>
+                </form>
+                <ul id="todo-list">
+                    <!-- JS will populate this -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- --- Add Assignment Button (FAB) --- -->
+    <button class="fab" id="add-assignment-fab">+</button>
+
+    <!-- --- Add/Edit Assignment Modal --- -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-title">Add Assignment</h3>
+            <form id="assignment-form">
+                <input type="hidden" id="assignment-id">
+                <div class="form-group">
+                    <label for="assignment-name">Name</label>
+                    <input type="text" id="assignment-name" required>
+                </div>
+                <div class="subject-fields">
+                    <div class="form-group">
+                        <label for="assignment-subject">Subject</label>
+                        <input type="text" id="assignment-subject" list="subject-list" required>
+                        <datalist id="subject-list">
+                            <!-- JS will populate -->
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-color">Color</label>
+                        <input type="color" id="subject-color" value="#3498db">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-due-date">Due Date</label>
+                    <input type="date" id="assignment-due-date" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" id="delete-assignment-btn">Delete</button>
+                    <button type="button" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" id="save-assignment-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Link to the external JS file -->
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+/* --- 1. Global Styles & Resets --- */
+:root {
+    --primary-bg: #f4f7fa;
+    --secondary-bg: #ffffff;
+    --primary-text: #2c3e50;
+    --secondary-text: #576b85;
+    --accent-color: #3498db;
+    --accent-color-dark: #2980b9;
+    --border-color: #e1e8ed;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.1);
+    --completed-color: #95a5a6;
+    --danger-color: #e74c3c;
+    --danger-color-dark: #c0392b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    overscroll-behavior: none;
+    line-height: 1.5;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* --- 2. App Layout & Header --- */
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.5rem; /* Optimized for mobile */
+}
+
+.app-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--secondary-bg);
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem; /* Optimized for mobile */
+}
+
+.app-header h1 {
+    font-size: 1.75rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.view-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.view-controls button {
+    background-color: #ecf0f1;
+    color: var(--secondary-text);
+    border: none;
+    padding: 0.6rem 0.5rem; /* Optimized for mobile */
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    flex: 1 1 auto; /* Allow buttons to grow and shrink */
+    font-size: 0.9rem; /* Optimized for mobile */
+}
+
+.view-controls button.active {
+    background-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+.view-controls button:not(.active):hover {
+    background-color: #e0e6e8;
+}
+
+/* --- 3. View Containers --- */
+.view {
+    display: none;
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 1rem; /* Optimized for mobile */
+    min-height: 70vh;
+}
+
+.view.active {
+    display: block;
+}
+
+/* --- 4. Add Assignment FAB --- */
+.fab {
+    position: fixed;
+    bottom: 1rem; /* Optimized for mobile */
+    right: 1rem; /* Optimized for mobile */
+    width: 56px;
+    height: 56px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 2rem;
+    line-height: 56px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    z-index: 999;
+}
+
+.fab:hover {
+    background-color: var(--accent-color-dark);
+    transform: scale(1.05);
+}
+
+/* --- 5. Add/Edit Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--secondary-bg);
+    padding: 1.5rem; /* Optimized for mobile */
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 500px;
+    animation: modal-pop 0.3s ease-out;
+    max-height: 90vh; /* Optimized for mobile */
+    overflow-y: auto; /* Optimized for mobile */
+}
+
+@keyframes modal-pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h3 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--secondary-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-group input[type="date"] {
+    position: relative;
+    background: var(--secondary-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23576b85' class='bi bi-calendar-event' viewBox='0 0 16 16'%3E%3Cpath d='M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z'/%3E%3Cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1zm1-1V2a1 1 0 0 0-1 1v1h1zM14 3h-1V2a1 1 0 0 0-1-1h-1V.5a.5.5 0 0 0-1 0V1H5V.5a.5.5 0 0 0-1 0V1H3a1 1 0 0 0-1 1v1h12z'/%3E%3C/svg%3E") no-repeat 95% 50%;
+    background-size: 20px 20px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    cursor: pointer;
+}
+
+.subject-fields {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap; /* Optimized for mobile */
+}
+
+.subject-fields .form-group {
+    flex: 1 1 100px; /* Allow wrapping */
+}
+
+.subject-fields input[type="color"] {
+    width: 48px;
+    height: 48px;
+    padding: 0.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    background-color: white;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap; /* Optimized for mobile */
+}
+
+.modal-buttons button {
+    flex: 1 1 120px; /* Allow wrapping */
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#save-assignment-btn {
+    background-color: var(--accent-color);
+    color: white;
+}
+#save-assignment-btn:hover {
+    background-color: var(--accent-color-dark);
+}
+
+#cancel-modal-btn {
+    background-color: #ecf0f1;
+    color: var(--secondary-text);
+}
+#cancel-modal-btn:hover {
+    background-color: #e0e6e8;
+}
+
+#delete-assignment-btn {
+    background-color: var(--danger-color);
+    color: white;
+    display: none; /* Hidden by default */
+}
+#delete-assignment-btn:hover {
+    background-color: var(--danger-color-dark);
+}
+
+
+/* --- 6. Checklist View --- */
+#checklist-view .sort-controls {
+    margin-bottom: 1rem; /* Optimized */
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem; /* Optimized */
+    flex-wrap: wrap; /* Optimized */
+}
+
+#checklist-view .sort-controls label {
+    font-weight: 500;
+    color: var(--secondary-text);
+    align-self: center;
+}
+
+#checklist-view .sort-controls select {
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    flex: 1; /* Optimized */
+}
+
+#assignment-list {
+    list-style: none;
+    padding: 0;
+}
+
+.assignment-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem; 
+    margin-bottom: 0.5rem; 
+    background-color: #fcfcfc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border-left-width: 6px;
+    position: relative; /* For mobile layout */
+}
+
+.assignment-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.assignment-item.completed {
+    opacity: 0.6;
+}
+
+.assignment-item.completed .assignment-details {
+    text-decoration: line-through;
+    color: var(--completed-color);
+}
+
+.assignment-item .checkbox-container {
+    flex-shrink: 0;
+    margin-right: 0.5rem; 
+}
+ 
+.assignment-item .checkbox {
+    width: 20px; 
+    height: 20px; 
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.assignment-item.completed .checkbox {
+    background-color: var(--completed-color);
+    border-color: var(--completed-color);
+}
+
+.assignment-item.completed .checkbox::after {
+    content: '✔';
+    color: white;
+    font-size: 12px; 
+    font-weight: bold;
+}
+
+.assignment-details {
+    flex-grow: 1;
+}
+
+.assignment-details .name {
+    font-weight: 700;
+    font-size: 0.95rem; 
+    color: var(--primary-text);
+}
+        
+.assignment-details .subject {
+    font-size: 0.8rem; 
+    font-weight: 500;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 0.25rem 0;
+    color: white;
+}
+
+.assignment-details .due-date {
+    font-size: 0.8rem; 
+    color: var(--secondary-text);
+}
+
+.subject-group {
+    margin-bottom: 2rem;
+}
+
+.subject-group h3 {
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 1rem;
+    color: var(--secondary-text);
+    font-size: 1.2rem;
+}
+
+/* --- 7. Monthly Calendar View --- */
+#calendar-view .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem; /* Optimized */
+}
+
+#calendar-view .calendar-header button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    line-height: 1;
+    color: var(--accent-color);
+}
+#calendar-view .calendar-header button:hover {
+    background-color: #ecf0f1;
+}
+
+#calendar-view #month-year {
+    font-size: 1.25rem; /* Optimized */
+    font-weight: 700;
+    text-align: center;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.calendar-day-header, .calendar-day {
+    padding: 0.25rem; /* Optimized */
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+}
+
+.calendar-day-header:nth-child(7n),
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+.calendar-grid > div:nth-last-child(-n+7) {
+     border-bottom: none;
+}
+
+.calendar-day-header {
+    font-weight: 700;
+    background-color: #f9fafb;
+    color: var(--secondary-text);
+    font-size: 0.8rem; /* Optimized */
+}
+
+.calendar-day {
+    min-height: 120px; /* UPDATED: Taller for chips */
+    padding: 0.4rem; 
+    text-align: left;
+    vertical-align: top;
+    background-color: var(--secondary-bg);
+    cursor: default; /* No longer clickable */
+    transition: background-color 0.2s ease;
+    display: flex; /* Optimized */
+    flex-direction: column; /* Optimized */
+    gap: 0.25rem; /* Optimized */
+}
+
+.calendar-day .day-number {
+    font-weight: 500;
+    font-size: 0.9rem; 
+    text-align: left; /* Optimized */
+    margin-bottom: 0.25rem; /* Optimized */
+}
+
+.calendar-day.other-month {
+    background-color: var(--primary-bg);
+    color: #ccc;
+    cursor: default;
+}
+
+.calendar-day.today .day-number {
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 50%;
+    width: 24px; 
+    height: 24px; 
+    display: inline-block;
+    text-align: center;
+    line-height: 24px; 
+}
+
+/* REMOVED: .calendar-dots */
+
+/* REMOVED: #calendar-assignments */
+
+/* --- 8. Two-Week View --- */
+.two-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.two-week-day {
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    min-height: 180px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.two-week-day:nth-child(7n) {
+    border-right: none;
+}
+.two-week-day:nth-last-child(-n+7) {
+     border-bottom: none;
+}
+
+.two-week-day h4 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.two-week-day h4 span {
+    font-weight: 400;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    margin-left: 0.25rem;
+}
+
+.two-week-assignments,
+.calendar-day .assignments { /* UPDATED: Apply to calendar too */
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; /* Optimized */
+    overflow-y: auto; /* Allow scrolling if too many */
+    flex: 1;
+}
+
+.assignment-chip {
+    font-size: 0.8rem; /* Optimized */
+    padding: 0.2rem 0.5rem; /* Optimized */
+    border-radius: 6px;
+    color: white;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.assignment-chip.completed {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.assignment-chip:hover {
+    opacity: 0.8;
+}
+
+/* --- 9. To-Do View (NEW) --- */
+#todo-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#todo-form input {
+    flex: 1;
+    padding: 0.75rem;
+}
+
+#todo-form button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    width: 48px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+#todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: #fcfcfc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.todo-item .checkbox-container {
+    flex-shrink: 0;
+    margin-right: 0.75rem;
+}
+
+.todo-item .checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px; /* Square for to-do */
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.todo-item.completed .checkbox {
+    background-color: var(--completed-color);
+    border-color: var(--completed-color);
+}
+
+.todo-item.completed .checkbox::after {
+    content: '✔';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.todo-item .text {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.todo-item.completed .text {
+    text-decoration: line-through;
+    color: var(--completed-color);
+}
+
+.todo-item .delete-todo-btn {
+    background: none;
+    border: none;
+    color: var(--secondary-text);
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 0.25rem;
+}
+
+.todo-item .delete-todo-btn:hover {
+    color: var(--danger-color);
+}
+
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--secondary-text);
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+/* --- 10. Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 0.5rem;
+    }
+    
+    .view {
+        padding: 1rem;
+    }
+
+    /* Stack calendar on mobile */
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+    .calendar-day-header {
+        display: none; /* Hide M-T-W headers */
+    }
+    .calendar-day {
+        border-right: none;
+        min-height: 100px; /* Keep height for chips */
+    }
+    
+    /* Stack two-week on mobile */
+    .two-week-grid {
+        grid-template-columns: 1fr;
+    }
+    .two-week-day {
+        border-right: none;
+        min-height: 120px;
+    }
+    .two-week-day:nth-last-child(-n+7) {
+        border-bottom: 1px solid var(--border-color);
+    }
+    .two-week-day:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .view-controls {
+        flex-direction: row; /* Keep horizontal */
+        flex-wrap: wrap; /* Allow wrapping */
+    }
+    .view-controls button {
+        flex-basis: 48%; /* Two buttons per row */
+        font-size: 0.85rem;
+    }
+    
+    .assignment-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .assignment-item .checkbox-container {
+        align-self: flex-end;
+        position: absolute;
+        top: 0.75rem; /* Adjusted */
+        right: 0.75rem; /* Adjusted */
+    }
+    
+    .assignment-details .name {
+        padding-right: 2rem; /* Avoid checkbox */
+    }
+
+    .modal-content {
+        padding: 1rem;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .subject-fields {
+        flex-direction: column;
+    }
+    .subject-fields input[type="color"] {
+        width: 100%;
+        height: 40px;
+    }
+}
